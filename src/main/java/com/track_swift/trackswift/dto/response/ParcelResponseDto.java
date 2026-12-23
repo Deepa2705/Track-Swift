@@ -10,8 +10,8 @@ import java.time.LocalDateTime;
 public class ParcelResponseDto {
     private Long id;
     private Long trackingNumber;
-    private Address origin;
-    private Address destination;
+    private AddressResponseDTO origin;
+    private AddressResponseDTO destination;
     private Double parcelWeight;
     private String parcelType;
 
@@ -22,7 +22,7 @@ public class ParcelResponseDto {
     private LocalDateTime  createdAt;
     private LocalDateTime updatedAt;
 
-    public ParcelResponseDto(Long id, Long trackingNumber, Address origin, Address destination, Double parcelWeight, String parcelType, ParcelStatus status, LocalDateTime expectedDeliveryDate, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public ParcelResponseDto(Long id, Long trackingNumber, AddressResponseDTO origin, AddressResponseDTO destination, Double parcelWeight, String parcelType, ParcelStatus status, LocalDateTime expectedDeliveryDate, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.trackingNumber = trackingNumber;
         this.origin = origin;
@@ -51,19 +51,19 @@ public class ParcelResponseDto {
         this.trackingNumber = trackingNumber;
     }
 
-    public Address getOrigin() {
+    public AddressResponseDTO getOrigin() {
         return origin;
     }
 
-    public void setOrigin(Address origin) {
+    public void setOrigin(AddressResponseDTO origin) {
         this.origin = origin;
     }
 
-    public Address getDestination() {
+    public AddressResponseDTO getDestination() {
         return destination;
     }
 
-    public void setDestination(Address destination) {
+    public void setDestination(AddressResponseDTO destination) {
         this.destination = destination;
     }
 

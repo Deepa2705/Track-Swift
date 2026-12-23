@@ -1,9 +1,8 @@
 package com.track_swift.trackswift.entity;
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
+@Entity
 public class Address {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -12,12 +11,12 @@ public class Address {
     private String street;
     private String city;
     private String state;
-    private Long pinCode;
+    private String pinCode;
 
     public Address() {
     }
 
-    public Address(Long id, String street, String city, String state, Long pinCode) {
+    public Address(Long id, String street, String city, String state, String pinCode) {
         this.id = id;
         this.street = street;
         this.city = city;
@@ -57,11 +56,11 @@ public class Address {
         this.state = state;
     }
 
-    public Long getPinCode() {
+    public String getPinCode() {
         return pinCode;
     }
 
-    public void setPinCode(Long pinCode) {
+    public void setPinCode(String pinCode) {
         this.pinCode = pinCode;
     }
 }
