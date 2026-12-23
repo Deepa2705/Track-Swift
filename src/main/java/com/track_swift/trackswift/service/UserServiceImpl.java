@@ -1,7 +1,7 @@
 package com.track_swift.trackswift.service;
 
-import com.track_swift.trackswift.dto.UserRequestDto;
-import com.track_swift.trackswift.dto.UserResponseDto;
+import com.track_swift.trackswift.dto.request.UserRequestDto;
+import com.track_swift.trackswift.dto.response.UserResponseDto;
 import com.track_swift.trackswift.entity.User;
 import com.track_swift.trackswift.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;

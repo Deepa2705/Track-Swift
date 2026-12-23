@@ -1,13 +1,13 @@
 package com.track_swift.trackswift.service;
 
-import com.track_swift.trackswift.dto.ParcelRequestDto;
-import com.track_swift.trackswift.dto.ParcelResponseDto;
+import com.track_swift.trackswift.dto.request.ParcelRequestDto;
+import com.track_swift.trackswift.dto.response.ParcelResponseDto;
 import com.track_swift.trackswift.entity.Parcel;
 import com.track_swift.trackswift.repository.ParcelRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -51,11 +51,11 @@ public class ParcelServiceImpl implements ParcelService{
         parcel.setParcelWeight(parcelRequestDto.getParcelWeight());
         parcel.setParcelType(parcelRequestDto.getParcelType());
         parcel.setTrackingNumber(1L); // as of now having as 1
-        parcel.setCreatedAt(LocalDate.now());
-        LocalDate today = LocalDate.now();
-        LocalDate expectedDate = today.plusDays(10);
+        parcel.setCreatedAt(LocalDateTime.now());
+        LocalDateTime today = LocalDateTime.now();
+        LocalDateTime expectedDate = today.plusDays(10);
         parcel.setExpectedDeliveryDate(expectedDate);
-        parcel.setUpdatedAt(LocalDate.now());
+        parcel.setUpdatedAt(LocalDateTime.now());
 
         return parcel;
     }
@@ -75,7 +75,7 @@ public class ParcelServiceImpl implements ParcelService{
         existingParcel.setParcelWeight(parcelRequestDto.getParcelWeight());
         existingParcel.setParcelType(parcelRequestDto.getParcelType());
 
-        existingParcel.setUpdatedAt(LocalDate.now());
+        existingParcel.setUpdatedAt(LocalDateTime.now());
 
         Parcel savedParcel = parcelRepository.save(existingParcel);
         return createParcelResponse(savedParcel);

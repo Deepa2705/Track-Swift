@@ -1,9 +1,8 @@
 package com.track_swift.trackswift.service;
 
-import com.track_swift.trackswift.dto.ParcelRequestDto;
-import com.track_swift.trackswift.dto.ParcelResponseDto;
+import com.track_swift.trackswift.dto.request.ParcelRequestDto;
+import com.track_swift.trackswift.dto.response.ParcelResponseDto;
 import com.track_swift.trackswift.entity.Parcel;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 

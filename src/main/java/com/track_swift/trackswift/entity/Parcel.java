@@ -3,7 +3,7 @@ package com.track_swift.trackswift.entity;
 import com.track_swift.trackswift.enums.ParcelStatus;
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 public class Parcel {
@@ -22,15 +22,15 @@ public class Parcel {
     @Enumerated(EnumType.STRING)
     private ParcelStatus status = ParcelStatus.CREATED;
 
-    private LocalDate expectedDeliveryDate;
-    private LocalDate createdAt;
-    private LocalDate updatedAt;
+    private LocalDateTime expectedDeliveryDate;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
     private String deliveryAgent;
 
     public Parcel() {
     }
 
-    public Parcel(Long id, Long trackingNumber, Address origin, Address destination, Double parcelWeight, String parcelType, ParcelStatus status, LocalDate expectedDeliveryDate, LocalDate createdAt, LocalDate updatedAt, String deliveryAgent) {
+    public Parcel(Long id, Long trackingNumber, Address origin, Address destination, Double parcelWeight, String parcelType, ParcelStatus status, LocalDateTime expectedDeliveryDate, LocalDateTime createdAt, LocalDateTime updatedAt, String deliveryAgent) {
         this.id = id;
         this.trackingNumber = trackingNumber;
         this.origin = origin;
@@ -100,27 +100,27 @@ public class Parcel {
         this.status = status;
     }
 
-    public LocalDate getExpectedDeliveryDate() {
+    public LocalDateTime getExpectedDeliveryDate() {
         return expectedDeliveryDate;
     }
 
-    public void setExpectedDeliveryDate(LocalDate expectedDeliveryDate) {
+    public void setExpectedDeliveryDate(LocalDateTime expectedDeliveryDate) {
         this.expectedDeliveryDate = expectedDeliveryDate;
     }
 
-    public LocalDate getCreatedAt() {
+    public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDate createdAt) {
+    public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
 
-    public LocalDate getUpdatedAt() {
+    public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(LocalDate updatedAt) {
+    public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
 
