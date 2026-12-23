@@ -46,15 +46,11 @@ public class ParcelServiceImpl implements ParcelService{
     public Parcel createParcel(ParcelRequestDto parcelRequestDto) {
         Parcel parcel=new Parcel();
 
-        parcel.setSenderName(parcelRequestDto.getSenderName());
-        parcel.setSenderPhone(parcelRequestDto.getSenderPhone());
-        parcel.setSenderAddress(parcelRequestDto.getSenderAddress());
-        parcel.setReceiverName(parcelRequestDto.getReceiverName());
-        parcel.setReceiverPhone(parcelRequestDto.getReceiverPhone());
-        parcel.setReceiverAddress(parcelRequestDto.getReceiverAddress());
+        parcel.setOrigin(parcelRequestDto.getOrigin());
+        parcel.setDestination(parcelRequestDto.getDestination());
         parcel.setParcelWeight(parcelRequestDto.getParcelWeight());
         parcel.setParcelType(parcelRequestDto.getParcelType());
-        parcel.setTrackingNumber();
+        parcel.setTrackingNumber(1L); // as of now having as 1
         parcel.setCreatedAt(LocalDate.now());
         LocalDate today = LocalDate.now();
         LocalDate expectedDate = today.plusDays(10);
@@ -66,20 +62,15 @@ public class ParcelServiceImpl implements ParcelService{
 
     @Override
     public ParcelResponseDto createParcelResponse(Parcel parcel) {
-        ParcelResponseDto parcelResponseDto = new ParcelResponseDto(parcel.getId(),parcel.getTrackingNumber(),parcel.getSenderName(),parcel.getSenderPhone(),parcel.getSenderAddress(),parcel.getReceiverName(),parcel.getReceiverPhone(),parcel.getReceiverAddress(),parcel.getParcelWeight(),parcel.getReceiverName(),parcel.getStatus(),parcel.getExpectedDeliveryDate(), parcel.getCreatedAt(), parcel.getUpdatedAt());
+        ParcelResponseDto parcelResponseDto = new ParcelResponseDto(parcel.getId(),parcel.getTrackingNumber(),parcel.getOrigin(),parcel.getDestination(),parcel.getParcelWeight(), parcel.getParcelType(), parcel.getStatus(),parcel.getExpectedDeliveryDate(), parcel.getCreatedAt(), parcel.getUpdatedAt());
         return parcelResponseDto;
     }
 
     @Override
     public ParcelResponseDto updateParcel(Long id, ParcelRequestDto parcelRequestDto) {
         Parcel existingParcel = parcelRepository.findById(id).orElseThrow(()->new RuntimeException("Parcel Not Found"));
-        existingParcel.setSenderName(parcelRequestDto.getSenderName());
-        existingParcel.setSenderPhone(parcelRequestDto.getSenderPhone());
-        existingParcel.setSenderAddress(parcelRequestDto.getSenderAddress());
-
-        existingParcel.setReceiverName(parcelRequestDto.getReceiverName());
-        existingParcel.setReceiverPhone(parcelRequestDto.getReceiverPhone());
-        existingParcel.setReceiverAddress(parcelRequestDto.getReceiverAddress());
+        existingParcel.setOrigin(parcelRequestDto.getOrigin());
+        existingParcel.setDestination(parcelRequestDto.getDestination());
 
         existingParcel.setParcelWeight(parcelRequestDto.getParcelWeight());
         existingParcel.setParcelType(parcelRequestDto.getParcelType());
