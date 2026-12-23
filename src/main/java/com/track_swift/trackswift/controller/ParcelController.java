@@ -1,7 +1,7 @@
 package com.track_swift.trackswift.controller;
 
-import com.track_swift.trackswift.dto.ParcelRequestDto;
-import com.track_swift.trackswift.dto.ParcelResponseDto;
+import com.track_swift.trackswift.dto.request.ParcelRequestDto;
+import com.track_swift.trackswift.dto.response.ParcelResponseDto;
 import com.track_swift.trackswift.service.ParcelService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

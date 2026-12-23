@@ -1,4 +1,4 @@
-package com.track_swift.trackswift.dto;
+package com.track_swift.trackswift.dto.request;
 
 import com.track_swift.trackswift.enums.Role;
 import jakarta.persistence.EnumType;
