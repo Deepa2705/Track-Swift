@@ -1,5 +1,6 @@
 package com.track_swift.trackswift.dto;
 
+import com.track_swift.trackswift.entity.Address;
 import com.track_swift.trackswift.enums.ParcelStatus;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -10,12 +11,8 @@ import java.util.Date;
 public class ParcelResponseDto {
     private Long id;
     private Long trackingNumber;
-    private String senderName;
-    private String senderPhone;
-    private String senderAddress;
-    private String receiverName;
-    private String receiverPhone;
-    private String receiverAddress;
+    private Address origin;
+    private Address destination;
     private Double parcelWeight;
     private String parcelType;
 
@@ -26,18 +23,11 @@ public class ParcelResponseDto {
     private LocalDate createdAt;
     private LocalDate updatedAt;
 
-    public ParcelResponseDto() {
-    }
-
-    public ParcelResponseDto(Long id, Long trackingNumber, String senderName, String senderPhone, String senderAddress, String receiverName, String receiverPhone, String receiverAddress, Double parcelWeight, String parcelType, ParcelStatus status, LocalDate expectedDeliveryDate, LocalDate createdAt, LocalDate updatedAt) {
+    public ParcelResponseDto(Long id, Long trackingNumber, Address origin, Address destination, Double parcelWeight, String parcelType, ParcelStatus status, LocalDate expectedDeliveryDate, LocalDate createdAt, LocalDate updatedAt) {
         this.id = id;
         this.trackingNumber = trackingNumber;
-        this.senderName = senderName;
-        this.senderPhone = senderPhone;
-        this.senderAddress = senderAddress;
-        this.receiverName = receiverName;
-        this.receiverPhone = receiverPhone;
-        this.receiverAddress = receiverAddress;
+        this.origin = origin;
+        this.destination = destination;
         this.parcelWeight = parcelWeight;
         this.parcelType = parcelType;
         this.status = status;
@@ -62,52 +52,20 @@ public class ParcelResponseDto {
         this.trackingNumber = trackingNumber;
     }
 
-    public String getSenderName() {
-        return senderName;
+    public Address getOrigin() {
+        return origin;
     }
 
-    public void setSenderName(String senderName) {
-        this.senderName = senderName;
+    public void setOrigin(Address origin) {
+        this.origin = origin;
     }
 
-    public String getSenderPhone() {
-        return senderPhone;
+    public Address getDestination() {
+        return destination;
     }
 
-    public void setSenderPhone(String senderPhone) {
-        this.senderPhone = senderPhone;
-    }
-
-    public String getSenderAddress() {
-        return senderAddress;
-    }
-
-    public void setSenderAddress(String senderAddress) {
-        this.senderAddress = senderAddress;
-    }
-
-    public String getReceiverName() {
-        return receiverName;
-    }
-
-    public void setReceiverName(String receiverName) {
-        this.receiverName = receiverName;
-    }
-
-    public String getReceiverPhone() {
-        return receiverPhone;
-    }
-
-    public void setReceiverPhone(String receiverPhone) {
-        this.receiverPhone = receiverPhone;
-    }
-
-    public String getReceiverAddress() {
-        return receiverAddress;
-    }
-
-    public void setReceiverAddress(String receiverAddress) {
-        this.receiverAddress = receiverAddress;
+    public void setDestination(Address destination) {
+        this.destination = destination;
     }
 
     public Double getParcelWeight() {

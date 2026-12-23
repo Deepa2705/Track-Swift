@@ -4,7 +4,6 @@ import com.track_swift.trackswift.enums.ParcelStatus;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
-import java.util.Random;
 
 @Entity
 public class Parcel {
@@ -15,12 +14,8 @@ public class Parcel {
     @Column(unique = true)
     private Long trackingNumber;
 
-    private String senderName;
-    private String senderPhone;
-    private String senderAddress;
-    private String receiverName;
-    private String receiverPhone;
-    private String receiverAddress;
+    private Address origin;
+    private Address destination;
     private Double parcelWeight;
     private String parcelType;
 
@@ -30,25 +25,23 @@ public class Parcel {
     private LocalDate expectedDeliveryDate;
     private LocalDate createdAt;
     private LocalDate updatedAt;
+    private String deliveryAgent;
 
     public Parcel() {
     }
 
-    public Parcel(Long id, Long trackingNumber, String senderName, String senderPhone, String senderAddress, String receiverName, String receiverPhone, String receiverAddress, Double parcelWeight, String parcelType, ParcelStatus status, LocalDate expectedDeliveryDate, LocalDate createdAt, LocalDate updatedAt) {
+    public Parcel(Long id, Long trackingNumber, Address origin, Address destination, Double parcelWeight, String parcelType, ParcelStatus status, LocalDate expectedDeliveryDate, LocalDate createdAt, LocalDate updatedAt, String deliveryAgent) {
         this.id = id;
         this.trackingNumber = trackingNumber;
-        this.senderName = senderName;
-        this.senderPhone = senderPhone;
-        this.senderAddress = senderAddress;
-        this.receiverName = receiverName;
-        this.receiverPhone = receiverPhone;
-        this.receiverAddress = receiverAddress;
+        this.origin = origin;
+        this.destination = destination;
         this.parcelWeight = parcelWeight;
         this.parcelType = parcelType;
         this.status = status;
         this.expectedDeliveryDate = expectedDeliveryDate;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
+        this.deliveryAgent = deliveryAgent;
     }
 
     public Long getId() {
@@ -63,56 +56,24 @@ public class Parcel {
         return trackingNumber;
     }
 
-    public void setTrackingNumber() {
-        this.trackingNumber = 100000L + new Random().nextInt(900000);
+    public void setTrackingNumber(Long trackingNumber) {
+        this.trackingNumber = trackingNumber;
     }
 
-    public String getSenderName() {
-        return senderName;
+    public Address getOrigin() {
+        return origin;
     }
 
-    public void setSenderName(String senderName) {
-        this.senderName = senderName;
+    public void setOrigin(Address origin) {
+        this.origin = origin;
     }
 
-    public String getSenderPhone() {
-        return senderPhone;
+    public Address getDestination() {
+        return destination;
     }
 
-    public void setSenderPhone(String senderPhone) {
-        this.senderPhone = senderPhone;
-    }
-
-    public String getSenderAddress() {
-        return senderAddress;
-    }
-
-    public void setSenderAddress(String senderAddress) {
-        this.senderAddress = senderAddress;
-    }
-
-    public String getReceiverName() {
-        return receiverName;
-    }
-
-    public void setReceiverName(String receiverName) {
-        this.receiverName = receiverName;
-    }
-
-    public String getReceiverPhone() {
-        return receiverPhone;
-    }
-
-    public void setReceiverPhone(String receiverPhone) {
-        this.receiverPhone = receiverPhone;
-    }
-
-    public String getReceiverAddress() {
-        return receiverAddress;
-    }
-
-    public void setReceiverAddress(String receiverAddress) {
-        this.receiverAddress = receiverAddress;
+    public void setDestination(Address destination) {
+        this.destination = destination;
     }
 
     public Double getParcelWeight() {
@@ -147,10 +108,6 @@ public class Parcel {
         this.expectedDeliveryDate = expectedDeliveryDate;
     }
 
-    public void setTrackingNumber(Long trackingNumber) {
-        this.trackingNumber = trackingNumber;
-    }
-
     public LocalDate getCreatedAt() {
         return createdAt;
     }
@@ -165,5 +122,13 @@ public class Parcel {
 
     public void setUpdatedAt(LocalDate updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public String getDeliveryAgent() {
+        return deliveryAgent;
+    }
+
+    public void setDeliveryAgent(String deliveryAgent) {
+        this.deliveryAgent = deliveryAgent;
     }
 }

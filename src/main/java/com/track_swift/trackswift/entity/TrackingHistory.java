@@ -3,6 +3,8 @@ package com.track_swift.trackswift.entity;
 import com.track_swift.trackswift.enums.ParcelStatus;
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
+
 @Entity
 public class TrackingHistory {
     @Id
@@ -14,4 +16,5 @@ public class TrackingHistory {
 
     private String location;
     private String remarks;
+    private LocalDate timestamp;
 }
