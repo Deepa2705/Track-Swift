@@ -3,31 +3,31 @@ package com.track_swift.trackswift.dto.request;
 import com.track_swift.trackswift.entity.Address;
 
 public class ParcelRequestDto {
-    private Address origin;
-    private Address destination;
+    private AddressRequestDTO origin;
+    private AddressRequestDTO destination;
     private Double parcelWeight;
     private String parcelType;
 
-    public ParcelRequestDto(Address destination, Address origin, Double parcelWeight, String parcelType) {
+    public ParcelRequestDto(AddressRequestDTO destination, AddressRequestDTO origin, Double parcelWeight, String parcelType) {
         this.destination = destination;
         this.origin = origin;
         this.parcelWeight = parcelWeight;
         this.parcelType = parcelType;
     }
 
-    public Address getOrigin() {
+    public AddressRequestDTO getOrigin() {
         return origin;
     }
 
-    public void setOrigin(Address origin) {
+    public void setOrigin(AddressRequestDTO origin) {
         this.origin = origin;
     }
 
-    public Address getDestination() {
+    public AddressRequestDTO getDestination() {
         return destination;
     }
 
-    public void setDestination(Address destination) {
+    public void setDestination(AddressRequestDTO destination) {
         this.destination = destination;
     }
 

@@ -1,5 +1,7 @@
 package com.track_swift.trackswift.entity;
 
+import com.track_swift.trackswift.dto.request.AddressRequestDTO;
+import com.track_swift.trackswift.dto.response.AddressResponseDTO;
 import com.track_swift.trackswift.enums.ParcelStatus;
 import jakarta.persistence.*;
 

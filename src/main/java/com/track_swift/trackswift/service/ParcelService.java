@@ -12,7 +12,5 @@ public interface ParcelService {
     public ParcelResponseDto getParcel(Long id);
     public ParcelResponseDto addParcel(ParcelRequestDto parcelRequestDto);
     public void deleteParcel(Long id);
-    public Parcel createParcel(ParcelRequestDto parcelRequestDto);
-    public ParcelResponseDto createParcelResponse(Parcel parcel);
     public ParcelResponseDto updateParcel(Long id,ParcelRequestDto parcelRequestDto);
 }
