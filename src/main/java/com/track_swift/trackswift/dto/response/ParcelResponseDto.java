@@ -1,6 +1,5 @@
 package com.track_swift.trackswift.dto.response;
 
-import com.track_swift.trackswift.entity.Address;
 import com.track_swift.trackswift.enums.ParcelStatus;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;

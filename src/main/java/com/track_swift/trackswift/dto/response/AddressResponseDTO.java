@@ -6,16 +6,18 @@ public class AddressResponseDTO {
     private String city;
     private String state;
     private String pinCode;
+    private String country;
 
     public AddressResponseDTO() {
     }
 
-    public AddressResponseDTO(Long id, String street, String city, String state, String pinCode) {
+    public AddressResponseDTO(Long id, String street, String city, String state, String pinCode, String country) {
         this.id = id;
         this.street = street;
         this.city = city;
         this.state = state;
         this.pinCode = pinCode;
+        this.country = country;
     }
 
     public Long getId() {
@@ -56,5 +58,13 @@ public class AddressResponseDTO {
 
     public void setPinCode(String pinCode) {
         this.pinCode = pinCode;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
     }
 }

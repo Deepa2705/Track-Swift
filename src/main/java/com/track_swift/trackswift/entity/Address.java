@@ -12,16 +12,18 @@ public class Address {
     private String city;
     private String state;
     private String pinCode;
+    private String country;
 
     public Address() {
     }
 
-    public Address(Long id, String street, String city, String state, String pinCode) {
+    public Address(Long id, String street, String city, String state, String pinCode, String country) {
         this.id = id;
         this.street = street;
         this.city = city;
         this.state = state;
         this.pinCode = pinCode;
+        this.country = country;
     }
 
     public Long getId() {
@@ -62,5 +64,13 @@ public class Address {
 
     public void setPinCode(String pinCode) {
         this.pinCode = pinCode;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
     }
 }
