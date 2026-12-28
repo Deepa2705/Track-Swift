@@ -4,9 +4,11 @@ import com.track_swift.trackswift.dto.request.ParcelRequestDto;
 import com.track_swift.trackswift.dto.response.ParcelResponseDto;
 import com.track_swift.trackswift.entity.Parcel;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
+@Component
 public class ParcelMapper {
     AddressMapper addressMapper;
 
@@ -22,7 +24,6 @@ public class ParcelMapper {
         parcel.setDestination(addressMapper.toEntity(parcelRequestDto.getDestination()));
         parcel.setParcelWeight(parcelRequestDto.getParcelWeight());
         parcel.setParcelType(parcelRequestDto.getParcelType());
-        parcel.setTrackingNumber(1L); // as of now having as 1
         parcel.setCreatedAt(LocalDateTime.now());
         LocalDateTime today = LocalDateTime.now();
         LocalDateTime expectedDate = today.plusDays(10);
@@ -35,5 +36,12 @@ public class ParcelMapper {
     public ParcelResponseDto toResponseDTO(Parcel parcel) {
         ParcelResponseDto parcelResponseDto = new ParcelResponseDto(parcel.getId(),parcel.getTrackingNumber(),addressMapper.toResponseDTO(parcel.getOrigin()),addressMapper.toResponseDTO(parcel.getDestination()),parcel.getParcelWeight(), parcel.getParcelType(), parcel.getStatus(),parcel.getExpectedDeliveryDate(), parcel.getCreatedAt(), parcel.getUpdatedAt());
         return parcelResponseDto;
+    }
+
+    public void updateEntity(Parcel existingParcel, ParcelRequestDto dto) {
+        existingParcel.setOrigin(addressMapper.toEntity(dto.getOrigin()));
+        existingParcel.setDestination(addressMapper.toEntity(dto.getDestination()));
+        existingParcel.setParcelWeight(dto.getParcelWeight());
+        existingParcel.setParcelType(dto.getParcelType());
     }
 }

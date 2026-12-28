@@ -16,16 +16,11 @@ import java.util.List;
 public class ParcelServiceImpl implements ParcelService{
     private ParcelRepository parcelRepository;
     private ParcelMapper parcelMapper;
-    private AddressMapper addressMapper;
 
-    public ParcelServiceImpl(ParcelRepository parcelRepository, ParcelMapper parcelMapper, AddressMapper addressMapper) {
+    public ParcelServiceImpl(ParcelRepository parcelRepository, ParcelMapper parcelMapper) {
         this.parcelRepository = parcelRepository;
         this.parcelMapper = parcelMapper;
-        this.addressMapper = addressMapper;
     }
-
-    @Autowired
-
 
     @Override
     public List<ParcelResponseDto> getParcels() {
@@ -52,16 +47,15 @@ public class ParcelServiceImpl implements ParcelService{
 
     @Override
     public ParcelResponseDto updateParcel(Long id, ParcelRequestDto parcelRequestDto) {
-        Parcel existingParcel = parcelRepository.findById(id).orElseThrow(()->new RuntimeException("Parcel Not Found"));
-        existingParcel.setOrigin(addressMapper.toEntity(parcelRequestDto.getOrigin()));
-        existingParcel.setDestination(addressMapper.toEntity(parcelRequestDto.getDestination()));
 
-        existingParcel.setParcelWeight(parcelRequestDto.getParcelWeight());
-        existingParcel.setParcelType(parcelRequestDto.getParcelType());
+        Parcel existingParcel = parcelRepository.findById(id).orElseThrow(()->new RuntimeException("Parcel Not Found"));
+
+        parcelMapper.updateEntity(existingParcel, parcelRequestDto);
 
         existingParcel.setUpdatedAt(LocalDateTime.now());
 
         Parcel savedParcel = parcelRepository.save(existingParcel);
+
         return parcelMapper.toResponseDTO(savedParcel);
     }
 }

@@ -16,8 +16,14 @@ public class Parcel {
     @Column(unique = true)
     private Long trackingNumber;
 
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "origin_address_id")
     private Address origin;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "destination_address_id")
     private Address destination;
+
     private Double parcelWeight;
     private String parcelType;
 
@@ -28,6 +34,15 @@ public class Parcel {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private String deliveryAgent;
+
+    @PrePersist
+    protected void onCreate() {
+        if (this.trackingNumber == null) {
+            // Example: current timestamp + random 3-digit suffix
+            this.trackingNumber = System.currentTimeMillis() * 1000 + (long) (Math.random() * 1000);
+        }
+    }
+
 
     public Parcel() {
     }

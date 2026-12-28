@@ -1,7 +1,5 @@
 package com.track_swift.trackswift.dto.request;
 
-import com.track_swift.trackswift.entity.Address;
-
 public class ParcelRequestDto {
     private AddressRequestDTO origin;
     private AddressRequestDTO destination;
