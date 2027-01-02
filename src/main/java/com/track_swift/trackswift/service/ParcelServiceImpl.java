@@ -3,6 +3,7 @@ package com.track_swift.trackswift.service;
 import com.track_swift.trackswift.dto.request.ParcelRequestDto;
 import com.track_swift.trackswift.dto.response.ParcelResponseDto;
 import com.track_swift.trackswift.entity.Parcel;
+import com.track_swift.trackswift.exception.ResourceNotFoundException;
 import com.track_swift.trackswift.mapper.AddressMapper;
 import com.track_swift.trackswift.mapper.ParcelMapper;
 import com.track_swift.trackswift.repository.ParcelRepository;
@@ -29,7 +30,7 @@ public class ParcelServiceImpl implements ParcelService{
 
     @Override
     public ParcelResponseDto getParcel(Long id) {
-        Parcel parcel = parcelRepository.findById(id).orElseThrow(()->new RuntimeException("Parcel Not Found"));
+        Parcel parcel = parcelRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("Parcel Not Found with the id: " + id));
         return parcelMapper.toResponseDTO(parcel);
     }
 
@@ -42,13 +43,16 @@ public class ParcelServiceImpl implements ParcelService{
 
     @Override
     public void deleteParcel(Long id) {
+        if(!parcelRepository.existsById(id)){
+            throw new ResourceNotFoundException("Parcel Not Found with the id: " + id);
+        }
         parcelRepository.deleteById(id);
     }
 
     @Override
     public ParcelResponseDto updateParcel(Long id, ParcelRequestDto parcelRequestDto) {
 
-        Parcel existingParcel = parcelRepository.findById(id).orElseThrow(()->new RuntimeException("Parcel Not Found"));
+        Parcel existingParcel = parcelRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("Parcel Not Found with the id: " + id));
 
         parcelMapper.updateEntity(existingParcel, parcelRequestDto);
 
