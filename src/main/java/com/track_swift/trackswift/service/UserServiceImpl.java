@@ -39,7 +39,7 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public UserResponseDto updateUser(Long id, UserRequestDto userRequestDto) {
-        User user = userRepository.findById(id).orElseThrow(()->new RuntimeException("User not Found for the id: "+id));
+        User user = userRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("User not Found for the id: "+id));
 
         user.setRole(userRequestDto.getRole());
         user.setEmail(userRequestDto.getEmail());
